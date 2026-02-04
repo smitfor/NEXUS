@@ -1,0 +1,61 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModels="clr-namespace:NEXUS.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="viewModels:ProfilViewModel"
+             x:Class="NEXUS.Views.ProfilView">
+
+    <StackPanel Spacing="15" Margin="20">
+        
+        <!-- Контейнер для аватарки -->
+        <Border Width="150" Height="150" 
+                CornerRadius="75"
+                BorderBrush="#CCCCCC" 
+                BorderThickness="2"
+                HorizontalAlignment="Center">
+            
+            <Image Source="{Binding AvatarBitmap}"
+                   Stretch="UniformToFill">
+                <Image.Clip>
+                    <EllipseGeometry RadiusX="75" RadiusY="75" Center="75,75"/>
+                </Image.Clip>
+            </Image>
+            
+        </Border>
+        
+        <!-- Кнопки управления фото -->
+        <StackPanel Orientation="Horizontal" 
+                    HorizontalAlignment="Center"
+                    Spacing="10">
+            
+            <Button Command="{Binding SelectAvatarCommand}"
+                    Content="📷 Выбрать фото"
+                    Width="140"/>
+            
+            <Button Command="{Binding ResetAvatarCommand}"
+                    Content="🗑️ Сбросить"
+                    Width="100"
+                    Background="Transparent"
+                    BorderBrush="Gray"/>
+            
+        </StackPanel>
+        
+        <!-- Поля ввода -->
+        <TextBox Text="{Binding Name, Mode=TwoWay}" 
+                 Watermark="Имя"
+                 FontSize="16"/>
+        
+        <TextBox Text="{Binding LastName, Mode=TwoWay}" 
+                 Watermark="Фамилия"
+                 FontSize="16"/>
+        
+        <!-- Кнопка сохранения -->
+        <Button Command="{Binding SaveProfileCommand}"
+                Content="💾 Сохранить профиль"
+                HorizontalAlignment="Center"
+                Width="180"/>
+        
+    </StackPanel>
+</UserControl>
