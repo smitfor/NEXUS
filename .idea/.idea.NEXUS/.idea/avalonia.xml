@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="NEXUS/App.axaml" value="NEXUS/NEXUS.csproj" />
+        <entry key="NEXUS/Assets/icons.axaml" value="NEXUS/NEXUS.csproj" />
+        <entry key="NEXUS/Views/ChatView.axaml" value="NEXUS/NEXUS.csproj" />
+        <entry key="NEXUS/Views/MainWindow.axaml" value="NEXUS/NEXUS.csproj" />
+        <entry key="NEXUS/Views/ProfilView.axaml" value="NEXUS/NEXUS.csproj" />
+        <entry key="NEXUS/Views/Test.axaml" value="NEXUS/NEXUS.csproj" />
+        <entry key="NEXUS/Views/Video.View.axaml" value="NEXUS/NEXUS.csproj" />
+        <entry key="NEXUS/Views/VideoView.axaml" value="NEXUS/NEXUS.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
