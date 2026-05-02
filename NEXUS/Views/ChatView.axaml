@@ -1,0 +1,54 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:viewModels="clr-namespace:NEXUS.ViewModels"
+             x:DataType="viewModels:ChatViewModel"
+             x:Class="NEXUS.Views.ChatView">
+    
+   <StackPanel Margin="10" Spacing="10">
+    
+    <!-- Список сообщений -->
+    <ListBox ItemsSource="{Binding Messages}" Height="200"/>
+    
+    <!-- Динамические видеоокна -->
+    <ScrollViewer Height="400">
+        <ItemsControl ItemsSource="{Binding VideoStreams}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" Margin="5" 
+                            Background="Black" Width="320" Height="240">
+                        <Grid>
+                            <Image Source="{Binding VideoSource}" 
+                                   Stretch="UniformToFill"/>
+                            <TextBlock Text="{Binding UserName}" 
+                                       Foreground="White" 
+                                       Background="#80000000"
+                                       VerticalAlignment="Top"
+                                       HorizontalAlignment="Left"
+                                       Margin="5"
+                                       Padding="3"/>
+                            <Button Content="✕" 
+                                    Command="{Binding CloseCommand}"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Top"
+                                    Margin="5"
+                                    Width="25"
+                                    Height="25"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+    
+    <!-- Поле ввода и кнопка -->
+    <TextBox Text="{Binding MessageText}" Watermark="Сообщение"/>
+    <Button Content="Отправить" Command="{Binding SendMessageCommand}"/>
+    
+</StackPanel>
+
+</UserControl>
